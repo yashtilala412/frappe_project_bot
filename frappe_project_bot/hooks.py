@@ -5,6 +5,16 @@ app_description = "Frappe app for managing projects, tasks, and Slack notificati
 app_email = "yash@gmail.com"
 app_license = "mit"
 
+
+doc_events = {
+    "Project Member": {
+        "after_insert": "frappe_project_bot.api.slack.notify_member_added"
+    },
+    "Task": {
+        "after_insert": "frappe_project_bot.api.slack.notify_task_assigned"
+    }
+}
+
 # Apps
 # ------------------
 
